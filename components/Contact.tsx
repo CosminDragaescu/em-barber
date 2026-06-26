@@ -1,17 +1,17 @@
 "use client";
 
-import { Instagram, Facebook, MessageCircle, MapPin } from "lucide-react";
-import { SITE } from "@/lib/site";
+import Link from "next/link";
+import { Instagram, Facebook, MessageCircle } from "lucide-react";
+import { SITE, LEGAL } from "@/lib/site";
 import { Reveal, MaskReveal } from "@/components/motion";
 import Logo from "@/components/Logo";
+import MapEmbed from "@/components/MapEmbed";
 
 const socials = [
   { icon: Instagram, label: "Instagram", href: SITE.instagram },
   { icon: MessageCircle, label: "WhatsApp", href: SITE.whatsapp },
   { icon: Facebook, label: "Facebook", href: SITE.facebook },
 ];
-
-const mapsQuery = encodeURIComponent(SITE.mapsQuery);
 
 export default function Contact() {
   return (
@@ -29,26 +29,9 @@ export default function Contact() {
 
         {/* Map + info */}
         <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Google Maps (dark, monochrome) */}
+          {/* Google Maps — click to load (fără cookies până la consimțământ) */}
           <Reveal>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative block aspect-[16/10] w-full max-w-[440px] overflow-hidden rounded-xl border border-white/10"
-            >
-              <iframe
-                title="Locație EM Barber pe Google Maps"
-                src={`https://www.google.com/maps?q=${mapsQuery}&z=15&output=embed`}
-                className="pointer-events-none h-full w-full"
-                style={{ filter: "invert(0.92) hue-rotate(180deg) grayscale(0.4) contrast(0.95)" }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 bg-ink/80 px-3 py-1.5 text-[10px] uppercase tracking-widest2 text-bone backdrop-blur-sm">
-                <MapPin className="h-3.5 w-3.5" /> Deschide în Maps
-              </span>
-            </a>
+            <MapEmbed query={SITE.mapsQuery} />
           </Reveal>
 
           {/* Details */}
@@ -123,12 +106,25 @@ export default function Contact() {
           </div>
         </div>
 
+        {/* Identitate firmă (cerință legală — Legea 365/2002) */}
+        <div className="mt-16 border-t border-white/10 pt-8 text-[11px] leading-relaxed text-ash/60">
+          {LEGAL.businessName} · CUI {LEGAL.cui} · {LEGAL.regCom}
+          <br />
+          Sediu: {LEGAL.registeredOffice}
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-white/10 py-8 text-[10px] uppercase tracking-widest2 text-ash/60 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-6 border-t border-white/10 py-8 text-[10px] uppercase tracking-widest2 text-ash/60 sm:flex-row">
           <Logo size={13} />
-          <p>
-            © {new Date().getFullYear()} EM Barber · {SITE.city}
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href="/confidentialitate" className="transition-colors hover:text-bone">
+              Confidențialitate
+            </Link>
+            <Link href="/termeni" className="transition-colors hover:text-bone">
+              Termeni
+            </Link>
+            <span>© {new Date().getFullYear()} EM Barber · {SITE.city}</span>
+          </div>
         </div>
       </div>
     </footer>

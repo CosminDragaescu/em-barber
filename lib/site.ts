@@ -31,6 +31,19 @@ export const SITE = {
   ],
 };
 
+// ⚠️ DATE LEGALE — completează cu datele firmei prietenului tău (barbershop-ul).
+// Atât timp cât rămân cu paranteze drepte, apar ca placeholder pe site.
+export const LEGAL = {
+  businessName: "[Denumire firmă — ex: II Popescu Ion / EM Barber SRL]",
+  legalForm: "[Forma juridică — PFA / II / SRL]",
+  cui: "[CUI / CIF]",
+  regCom: "[Nr. Registrul Comerțului — J.../.../... sau F.../.../...]",
+  registeredOffice: "[Sediu social]",
+  // Email pentru solicitări GDPR / contact legal.
+  email: "[email@exemplu.ro]",
+  lastUpdated: "iunie 2026",
+};
+
 // Rating agregat (de pe Mero).
 export const RATING = { score: "4.99", count: 362 };
 
